@@ -25,13 +25,16 @@ func main() {
 	// 调试开关
 	enableDebug := os.Getenv("GOCOVER_DEBUG") != ""
 
+	// 默认使用2倍CPU核心数作为worker数
+	defaultNumWorkers := runtime.NumCPU() * 2
+
 	// 解析命令行参数
-	numWorkersFlag := flag.Int("n", runtime.NumCPU()*2, "number of workers")
+	numWorkersFlag := flag.Int("n", defaultNumWorkers, "number of workers")
 	flag.Parse()
 
 	numWorkers := *numWorkersFlag
 	if numWorkers <= 0 {
-		numWorkers = runtime.NumCPU()
+		numWorkers = defaultNumWorkers
 	}
 
 	if enableDebug {
